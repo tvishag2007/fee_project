@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LuxeBeauty - Premium beauty & makeup products. Shop lipsticks, foundations, kajal, blush, perfumes & more. Free shipping on orders above ₹499.">
+    <title>LuxeBeauty | Premium Beauty & Makeup Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar">
+        <div class="announcement-slider">
+            <span class="announcement-item active">🚚 Free Shipping on Orders Above ₹499</span>
+            <span class="announcement-item">🔥 20% OFF Today — Use Code: <strong>GLAM20</strong></span>
+            <span class="announcement-item">💳 Cash on Delivery Available</span>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="navbar">
+        <div class="nav-container">
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#" class="logo" id="brand-logo">Luxe<span>Beauty</span></a>
+            <div class="search-bar" id="search-bar">
+                <input type="text" placeholder="Search lipsticks, foundations..." id="search-input">
+                <button id="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+            <nav id="nav-menu" class="nav-menu">
+                <ul>
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#best-sellers" class="nav-link" data-filter="Lips">Lips</a></li>
+                    <li><a href="#best-sellers" class="nav-link" data-filter="Eyes">Eyes</a></li>
+                    <li><a href="#best-sellers" class="nav-link" data-filter="Face">Face</a></li>
+                    <li><a href="#best-sellers" class="nav-link" data-filter="Skincare">Skincare</a></li>
+                    <li><a href="#new-launches" class="nav-link">New Launches</a></li>
+                    <li><a href="#newsletter" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <button id="wishlist-btn" class="icon-btn" aria-label="Wishlist"><i class="far fa-heart"></i><span class="badge" id="wishlist-count">0</span></button>
+                <button id="cart-btn" class="icon-btn" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: linear-gradient(135deg, rgba(255,45,117,0.15), rgba(255,248,251,0.9)), url('images/hero-banner.png');">
+                <div class="hero-content">
+                    <span class="hero-tag reveal-fade">✨ New Collection 2026</span>
+                    <h1 class="reveal-fade">Glow Like<br><em>Never Before</em></h1>
+                    <p class="reveal-fade">Discover our premium range of beauty essentials crafted for the modern woman. Unleash your inner radiance.</p>
+                    <div class="hero-btns reveal-fade">
+                        <a href="#best-sellers" class="btn btn-primary" id="shop-now-btn">Shop Now</a>
+                        <a href="#categories" class="btn btn-outline" id="explore-btn">Explore Collection</a>
+                    </div>
+                    <div class="hero-countdown reveal-fade">
+                        <span class="countdown-label">Flash Sale Ends In:</span>
+                        <div class="countdown" id="countdown-timer">
+                            <div class="countdown-item"><span id="cd-hours">08</span><small>Hours</small></div>
+                            <div class="countdown-item"><span id="cd-minutes">45</span><small>Mins</small></div>
+                            <div class="countdown-item"><span id="cd-seconds">30</span><small>Secs</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: linear-gradient(135deg, rgba(255,45,117,0.1), rgba(255,248,251,0.92)), url('images/eyeshadow.png');">
+                <div class="hero-content">
+                    <span class="hero-tag">🎨 Eye Collection</span>
+                    <h1>Define Your<br><em>Perfect Look</em></h1>
+                    <p>Bold palettes, stunning shimmers & everyday essentials for eyes that speak volumes.</p>
+                    <div class="hero-btns">
+                        <a href="#best-sellers" class="btn btn-primary">Shop Eyes</a>
+                        <a href="#categories" class="btn btn-outline">View All</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: linear-gradient(135deg, rgba(255,45,117,0.12), rgba(255,248,251,0.9)), url('images/perfume.png');">
+                <div class="hero-content">
+                    <span class="hero-tag">🌸 Fragrance Edit</span>
+                    <h1>Scent That<br><em>Captivates</em></h1>
+                    <p>Premium fragrances that leave a lasting impression. Find your signature scent today.</p>
+                    <div class="hero-btns">
+                        <a href="#best-sellers" class="btn btn-primary">Shop Perfumes</a>
+                        <a href="#categories" class="btn btn-outline">Discover More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-dots" id="hero-dots"></div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section id="categories" class="section categories">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Shop By Category</span>
+                <h2>Featured <em>Categories</em></h2>
+                <p>Explore our curated collections of premium beauty products</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card reveal" data-category="lipsticks">
+                    <div class="category-img"><img src="images/lipstick.png" alt="Lipsticks" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Lipsticks</h3><span id="count-lipsticks"></span></div>
+                </div>
+                <div class="category-card reveal" data-category="foundation">
+                    <div class="category-img"><img src="images/foundation.png" alt="Foundation" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Foundation</h3><span id="count-foundation"></span></div>
+                </div>
+                <div class="category-card reveal" data-category="kajal">
+                    <div class="category-img"><img src="images/kajal.png" alt="Kajal" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Kajal</h3><span id="count-kajal"></span></div>
+                </div>
+                <div class="category-card reveal" data-category="blush">
+                    <div class="category-img"><img src="images/blush.png" alt="Blush" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Blush</h3><span id="count-blush"></span></div>
+                </div>
+                <div class="category-card reveal" data-category="perfume">
+                    <div class="category-img"><img src="images/perfume.png" alt="Perfume" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Perfume</h3><span id="count-perfume"></span></div>
+                </div>
+                <div class="category-card reveal" data-category="brushes">
+                    <div class="category-img"><img src="images/brushes.png" alt="Brushes" loading="lazy"></div>
+                    <div class="category-overlay"><h3>Brushes</h3><span id="count-brushes"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="section offers" style="background: var(--white); padding-top: 0;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Hot Deals</span>
+                <h2>Special <em>Offers</em></h2>
+                <p>Limited time deals on your favorite beauty products</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card reveal">
+                    <div class="offer-content">
+                        <span class="offer-badge">FLAT 40% OFF</span>
+                        <h3>Summer Glow Kit</h3>
+                        <p>Get the perfect summer radiance with our exclusive makeup bundle.</p>
+                        <a href="#best-sellers" class="btn btn-primary" onclick="document.querySelector('.nav-link[data-filter=\'Face\']').click()">Grab Deal</a>
+                    </div>
+                    <div class="offer-img" style="background-image: url('images/blush.png')"></div>
+                </div>
+                <div class="offer-card reveal" style="background: linear-gradient(135deg, #111, #333); color: #fff;">
+                    <div class="offer-content">
+                        <span class="offer-badge" style="background: var(--accent);">BUY 1 GET 1</span>
+                        <h3 style="color:#fff">Premium Perfumes</h3>
+                        <p style="color:#ccc">Double the fragrance, half the price. Find your signature scent.</p>
+                        <a href="#best-sellers" class="btn btn-primary" onclick="document.querySelector('.category-card[data-category=\'perfume\']').click()">Shop Fragrance</a>
+                    </div>
+                    <div class="offer-img" style="background-image: url('images/perfume.png')"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section id="best-sellers" class="section best-sellers">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Most Loved</span>
+                <h2>Best <em>Sellers</em></h2>
+                <p>Our customers' all-time favourites — tried, tested & adored</p>
+                <div class="filter-bar">
+                    <span class="filter-active-label" id="filter-active-label" style="display:none"></span>
+                    <button class="filter-show-all" id="filter-show-all" style="display:none">
+                        <i class="fas fa-times"></i> Show All
+                    </button>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- New Launches -->
+    <section id="new-launches" class="section new-launches">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Just Arrived</span>
+                <h2>New <em>Launches</em></h2>
+                <p>Be the first to try our latest arrivals</p>
+            </div>
+            <div class="slider-wrapper">
+                <button class="slider-arrow slider-prev" id="launch-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <div class="product-slider" id="launch-slider">
+                    <!-- Products injected by JS -->
+                </div>
+                <button class="slider-arrow slider-next" id="launch-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section id="coming-soon" class="section coming-soon">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Sneak Peek</span>
+                <h2>Coming <em>Soon</em></h2>
+                <p>Get ready for our next big drops</p>
+            </div>
+            <div class="product-grid" id="coming-soon-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="trust" class="section trust">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Why LuxeBeauty</span>
+                <h2>Why Choose <em>Us</em></h2>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-card reveal">
+                    <div class="trust-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Cruelty Free</h3>
+                    <p>100% vegan & never tested on animals. Beauty without compromise.</p>
+                </div>
+                <div class="trust-card reveal">
+                    <div class="trust-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your favourites delivered in 2-3 business days, pan-India.</p>
+                </div>
+                <div class="trust-card reveal">
+                    <div class="trust-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>Dermatologist-tested formulas with luxurious, long-lasting finishes.</p>
+                </div>
+                <div class="trust-card reveal">
+                    <div class="trust-icon"><i class="fas fa-rotate-left"></i></div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free 30-day returns on all products. Your satisfaction matters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="section reviews">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Real Reviews</span>
+                <h2>What Our Customers <em>Say</em></h2>
+            </div>
+            <div class="testimonial-slider" id="testimonial-slider">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Amazing lipstick quality! The shade is gorgeous and lasts all day. Absolutely in love with LuxeBeauty!"</p>
+                        <div class="reviewer"><div class="reviewer-avatar">P</div><div><strong>Priya Sharma</strong><small>Verified Buyer</small></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"The foundation blends like a dream. My skin looks flawless every time. Best purchase ever!"</p>
+                        <div class="reviewer"><div class="reviewer-avatar">A</div><div><strong>Ananya Patel</strong><small>Verified Buyer</small></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Fast delivery and premium packaging. The perfume smells divine — I get compliments everywhere!"</p>
+                        <div class="reviewer"><div class="reviewer-avatar">M</div><div><strong>Meera Iyer</strong><small>Verified Buyer</small></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"The blush palette is so pigmented and buttery smooth. LuxeBeauty never disappoints!"</p>
+                        <div class="reviewer"><div class="reviewer-avatar">S</div><div><strong>Sneha Reddy</strong><small>Verified Buyer</small></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"I ordered the brush set and it's salon quality. Super soft bristles and gorgeous rose-gold handles."</p>
+                        <div class="reviewer"><div class="reviewer-avatar">R</div><div><strong>Ritu Agarwal</strong><small>Verified Buyer</small></div></div>
+                    </div>
+                </div>
+                <div class="testimonial-dots" id="testimonial-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="section newsletter">
+        <div class="container">
+            <div class="newsletter-content reveal">
+                <span class="section-tag">Stay Updated</span>
+                <h2>Join the <em>Glam Squad</em></h2>
+                <p>Subscribe for exclusive offers, beauty tips & early access to new launches.</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" id="newsletter-email" required>
+                    <button type="submit" class="btn btn-primary" id="subscribe-btn">Subscribe</button>
+                </form>
+                <small>No spam, ever. Unsubscribe anytime.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">Luxe<span>Beauty</span></a>
+                    <p>Your destination for premium beauty products. Glow with confidence, every single day.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram" id="social-instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter" id="social-twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest" id="social-pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQs</a></li><li><a href="#">Blog</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul><li><a href="#">Lipsticks</a></li><li><a href="#">Foundation</a></li><li><a href="#">Kajal & Eyeliner</a></li><li><a href="#">Perfumes</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms & Conditions</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Shipping Info</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LuxeBeauty. All rights reserved. Made with <i class="fas fa-heart" style="color:#ff2d75"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="product-modal">
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modal-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-name">Product Name</h2>
+                    <div class="product-rating" id="modal-rating">★★★★★ <span>(0)</span></div>
+                    <div class="product-price">
+                        <span class="price-current" id="modal-price">₹0</span>
+                        <span class="price-old" id="modal-old-price">₹0</span>
+                    </div>
+                    <p id="modal-desc" class="modal-desc">Product description goes here.</p>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="modal-add-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar cart-sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+            <span class="sidebar-count" id="cart-sidebar-count">0 items</span>
+            <button id="cart-sidebar-close" class="sidebar-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-body" id="cart-items">
+            <!-- Cart items rendered by JS -->
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-total">
+                <span>Total</span>
+                <span class="sidebar-total-amount" id="cart-total-amount">₹0</span>
+            </div>
+            <button class="btn btn-primary sidebar-checkout-btn" id="checkout-btn">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div id="wishlist-sidebar" class="sidebar wishlist-sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heart"></i> Favourites</h2>
+            <span class="sidebar-count" id="wishlist-sidebar-count">0 items</span>
+            <button id="wishlist-sidebar-close" class="sidebar-close" aria-label="Close wishlist"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-body" id="wishlist-items">
+            <!-- Wishlist items rendered by JS -->
+        </div>
+    </div>
+
+    <!-- Cart Popup -->
+    <div id="cart-popup" class="cart-popup">
+        <div class="cart-popup-content">
+            <i class="fas fa-check-circle"></i>
+            <p>Added to Cart!</p>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
